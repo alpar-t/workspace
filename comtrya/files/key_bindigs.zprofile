@@ -5,7 +5,7 @@
 
 
 if [ $OS = "Darwin" ] ; then
-   source ~/.zkbd/xterm-256color-apple-darwin21.0
+   source ~/.zkbd/xterm-256color
 else
    echo "No key bindings database"
 fi
