@@ -58,3 +58,14 @@ Google Chrome / Chromium. Add to `/usr/share/applications/google-chroem.desktop`
 
 - **reMarkable desktop** — download from https://remarkable.com/download
 
+# Bitwarden SSH key sync
+
+`comtrya/bw_push_ssh.sh` and `comtrya/bw_pull_ssh.sh` back up / restore
+private keys from `~/.ssh/` to your self-hosted Bitwarden vault as
+Secure Notes named `ssh:<filename>`.
+
+Before running either script:
+
+1. `bw config server <your-vault-url>` (one-time per machine)
+2. `bw login` and `bw unlock`, then `export BW_SESSION=...`
+
