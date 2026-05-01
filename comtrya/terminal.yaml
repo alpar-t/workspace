@@ -1,0 +1,3 @@
+actions:
+  - action: command.run
+    command: ./setup_terminal.sh
