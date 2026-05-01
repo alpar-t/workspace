@@ -54,3 +54,7 @@ Google Chrome / Chromium. Add to `/usr/share/applications/google-chroem.desktop`
 --high-dpi-support=1 --force-device-scale-factor=1.2
 ```
 
+# Manual installs (not on Homebrew)
+
+- **reMarkable desktop** — download from https://remarkable.com/download
+
