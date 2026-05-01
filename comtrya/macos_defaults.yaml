@@ -1,0 +1,3 @@
+actions:
+  - action: command.run
+    command: ./restore_macos_defaults.sh

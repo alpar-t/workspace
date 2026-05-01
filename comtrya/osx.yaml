@@ -4,4 +4,5 @@ depends:
 - liquidprompt
 - zsh
 - git
+- macos_defaults
 #- brew_reminder_cron
