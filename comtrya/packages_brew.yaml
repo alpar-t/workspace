@@ -183,7 +183,61 @@ actions:
   - action: package.install
     provider: homebrew
     name: terminal-notifier
+  - action: package.install
+    provider: homebrew
+    name: kubernetes-cli
+  - action: package.install
+    provider: homebrew
+    name: tfenv
+  - action: package.install
+    provider: homebrew
+    name: mkcert
+  - action: package.install
+    provider: homebrew
+    name: rclone
+  - action: package.install
+    provider: homebrew
+    name: zbar
+  - action: package.install
+    provider: homebrew
+    name: oath-toolkit
+  - action: package.install
+    provider: homebrew
+    name: openvpn
+  - action: package.install
+    provider: homebrew
+    name: libpq
+  - action: package.install
+    provider: homebrew
+    name: docker-buildx
+  - action: package.install
+    provider: homebrew
+    name: docker-compose
+  - action: package.install
+    provider: homebrew
+    name: hashicorp/tap/vault
+  - action: package.install
+    provider: homebrew
+    name: filosottile/musl-cross/musl-cross
+  - action: package.install
+    provider: homebrew
+    name: indigo-dc/oidc-agent/oidc-agent
+  - action: package.install
+    provider: homebrew
+    name: visual-studio-code
+  - action: package.install
+    provider: homebrew
+    name: claude-code
+  - action: package.install
+    provider: homebrew
+    name: whatsapp
+  - action: package.install
+    provider: homebrew
+    name: copyclip
+  - action: package.install
+    provider: homebrew
+    name: opencloud
 
   - action: command.run
-    command: ./install_teleport14.sh   
+    command: ./install_teleport14.sh
 
