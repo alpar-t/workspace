@@ -93,7 +93,6 @@ actions:
     provider: homebrew
     name: hermit
   - action: package.install
-  - action: package.install
     provider: homebrew
     name: jq
   - action: package.install
