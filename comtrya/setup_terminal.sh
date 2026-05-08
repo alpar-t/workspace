@@ -1,27 +1,32 @@
 #!/bin/bash
+set -euo pipefail
 
 PROFILE="Basic"
 DOMAIN="com.apple.Terminal"
-KEYBOARD_KEY="Keyboard Map"
-FONT_NAME="FiraCode-Light"
-FONT_SIZE="14.0"
+PLIST="$HOME/Library/Preferences/${DOMAIN}.plist"
+PROFILE_FILE="$(cd "$(dirname "$0")/.." && pwd)/Basic.terminal"
 
-# Set font
-defaults write "$DOMAIN" "Window Settings" -dict-add "$PROFILE" 'Normal Font' "{FontName = \"$FONT_NAME\"; FontSize = $FONT_SIZE;}"
+if [[ ! -f "$PROFILE_FILE" ]]; then
+    echo "Profile file not found: $PROFILE_FILE" >&2
+    exit 1
+fi
 
-# Set key bindings
-defaults write "$DOMAIN" "Window Settings" -dict-add "$PROFILE" "$KEYBOARD_KEY" -array \
-    "{Action = SendString; Key = 115; ModifierFlags = 0; Text = \"\\033[1~\";}" \
-    "{Action = SendString; Key = 119; ModifierFlags = 0; Text = \"\\033[4~\";}" \
-    "{Action = SendString; Key = 116; ModifierFlags = 0; Text = \"\\033[7~\";}" \
-    "{Action = SendString; Key = 121; ModifierFlags = 0; Text = \"\\033[8~\";}"
+# Flush in-memory prefs to disk, then take cfprefsd offline so it doesn't
+# overwrite our PlistBuddy edits. cfprefsd respawns on next access.
+defaults read "$DOMAIN" >/dev/null 2>&1 || true
+killall -u "$USER" cfprefsd 2>/dev/null || true
 
-# Set profile as default (optional)
+# Merge the profile under :Window Settings:Basic, replacing any prior copy.
+# PlistBuddy Merge requires the destination dict to exist, so we delete then re-create.
+/usr/libexec/PlistBuddy -c "Delete :'Window Settings':${PROFILE}" "$PLIST" 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :'Window Settings':${PROFILE} dict" "$PLIST"
+/usr/libexec/PlistBuddy -c "Merge '$PROFILE_FILE' :'Window Settings':${PROFILE}" "$PLIST"
+
+# Make Basic the default for new windows and on startup.
 defaults write "$DOMAIN" "Default Window Settings" -string "$PROFILE"
 defaults write "$DOMAIN" "Startup Window Settings" -string "$PROFILE"
 
-# Flush cached preferences
-killall cfprefsd
+killall -u "$USER" cfprefsd 2>/dev/null || true
 
-echo "✅ Terminal profile '$PROFILE' updated. Restart Terminal to see changes."
-
+echo "Imported '${PROFILE}' profile from ${PROFILE_FILE}."
+echo "New Terminal windows will use it; existing windows keep their current settings until reopened."
