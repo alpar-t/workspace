@@ -1,9 +1,7 @@
 depends:
 - packages_common
-- packages_brew
 - liquidprompt
 - zsh
 - git
 - macos_defaults
 - terminal
-#- brew_reminder_cron

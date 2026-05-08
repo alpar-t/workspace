@@ -1,5 +1,0 @@
-actions:
-  - action: file.link
-    from: ../brew_reminder.sh
-    to: /usr/local/bin/brew_reminder.sh
-

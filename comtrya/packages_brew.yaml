@@ -28,13 +28,8 @@ actions:
     name: google-cloud-sdk
   - action: package.install
     provider: homebrew
-    name: nextcloud
-  - action: package.install
-    provider: homebrew
     name: findutils
-  - action: package.install
-    provider: homebrew
-    name: vivaldi
+  # vivaldi: manual install (brew fails if /Applications/Vivaldi.app already exists)
   - action: package.install
     provider: homebrew
     name: gh
@@ -229,14 +224,11 @@ actions:
     name: claude-code
   - action: package.install
     provider: homebrew
-    name: whatsapp
-  - action: package.install
-    provider: homebrew
     name: copyclip
+  # whatsapp: manual install (brew fails if /Applications/WhatsApp.app already exists)
+  # opencloud: manual install (pkg installer requires interactive sudo)
+
   - action: package.install
     provider: homebrew
-    name: opencloud
-
-  - action: command.run
-    command: ./install_teleport14.sh
+    name: teleport
 
