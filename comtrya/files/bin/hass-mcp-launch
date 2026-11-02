@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+HA_TOKEN="$(tr -d '\n\r' < "$HOME/.secret.ha")"
+export HA_TOKEN
+export HA_URL="${HA_URL:-http://192.168.1.102:8123}"
+
+exec uvx --from hass-mcp hass-mcp "$@"

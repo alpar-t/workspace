@@ -1,12 +1,6 @@
 actions:
   - action: package.install
     provider: homebrew
-    name: darktable
-  - action: package.install
-    provider: homebrew
-    name: docker-completion
-  - action: package.install
-    provider: homebrew
     name: coreutils
   - action: package.install
     provider: homebrew
@@ -16,16 +10,10 @@ actions:
     name: font-fira-sans
   - action: package.install
     provider: homebrew
-    name: intellij-idea
-  - action: package.install
-    provider: homebrew
-    name: joplin
-  - action: package.install
-    provider: homebrew
     name: font-fira-code
   - action: package.install
     provider: homebrew
-    name: google-cloud-sdk
+    name: gcloud-cli
   - action: package.install
     provider: homebrew
     name: findutils
@@ -33,9 +21,6 @@ actions:
   - action: package.install
     provider: homebrew
     name: gh
-  - action: package.install
-    provider: homebrew
-    name: jira-cli 
   - action: package.install
     provider: homebrew
     name: argo
@@ -75,6 +60,9 @@ actions:
   - action: package.install
     provider: homebrew
     name: git
+  - action: package.install
+    provider: homebrew
+    name: gnu-sed
   - action: package.install
     provider: homebrew
     name: gnupg
@@ -122,7 +110,7 @@ actions:
     name: psutils
   - action: package.install
     provider: homebrew
-    name: python@3.13
+    name: python
   - action: package.install
     provider: homebrew
     name: skopeo
@@ -135,6 +123,9 @@ actions:
   - action: package.install
     provider: homebrew
     name: virtualenv
+  - action: package.install
+    provider: homebrew
+    name: uv
   - action: package.install
     provider: homebrew
     name: wget
@@ -173,7 +164,7 @@ actions:
     name: slack
   - action: package.install
     provider: homebrew
-    name: MeetingBar
+    name: meetingbar
   - action: package.install
     provider: homebrew
     name: terminal-notifier
@@ -209,15 +200,6 @@ actions:
     name: docker-compose
   - action: package.install
     provider: homebrew
-    name: hashicorp/tap/vault
-  - action: package.install
-    provider: homebrew
-    name: filosottile/musl-cross/musl-cross
-  - action: package.install
-    provider: homebrew
-    name: indigo-dc/oidc-agent/oidc-agent
-  - action: package.install
-    provider: homebrew
     name: visual-studio-code
   - action: package.install
     provider: homebrew
@@ -227,8 +209,3 @@ actions:
     name: copyclip
   # whatsapp: manual install (brew fails if /Applications/WhatsApp.app already exists)
   # opencloud: manual install (pkg installer requires interactive sudo)
-
-  - action: package.install
-    provider: homebrew
-    name: teleport
-

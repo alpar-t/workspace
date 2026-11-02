@@ -8,9 +8,6 @@ ssh-add -q
 if [ -f ~/.ssh/google_compute_engine ] ; then
     ssh-add -q ~/.ssh/google_compute_engine
 fi
-if [ -f ~/.ssh/id_rsa_elastic ] ; then
-    ssh-add -q ~/.ssh/id_rsa_elastic
-fi
 if [ -f ~/.ssh/id_rsa_github ] ; then
     ssh-add -q ~/.ssh/id_rsa_github
 fi
