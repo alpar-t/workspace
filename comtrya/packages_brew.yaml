@@ -161,9 +161,6 @@ actions:
     name: zoom
   - action: package.install
     provider: homebrew
-    name: slack
-  - action: package.install
-    provider: homebrew
     name: meetingbar
   - action: package.install
     provider: homebrew
