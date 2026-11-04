@@ -58,6 +58,15 @@ Google Chrome / Chromium. Add to `/usr/share/applications/google-chroem.desktop`
 
 - **reMarkable desktop** — download from https://remarkable.com/download
 
+## Open Google Meet links in the Vivaldi PWA (macOS)
+
+1. Install [Velja](https://sindresorhus.com/velja.html), open it, and follow **Get Started** to make it the macOS default browser. Choose your usual browser as Velja's **Primary Browser**.
+2. In Vivaldi, open [Google Meet](https://meet.google.com/) and install it as a PWA using the **Install** button in the address bar (or right-click the tab and choose **Progressive Web Apps → Install**).
+3. In Velja **Settings → Advanced**, set up the `open.sh` helper. Velja needs it to open specific links in Chromium-based PWAs.
+4. In Velja **Settings → Apps → Google Meet**, select the Google Meet PWA created by Vivaldi. Test a Meet link opened from another app, such as Calendar.
+
+Velja handles links sent to the macOS default browser; links clicked inside Vivaldi do not pass through it. See the [Velja FAQ](https://sindresorhus.com/velja.html#faq) and [Vivaldi PWA instructions](https://help.vivaldi.com/desktop/miscellaneous/progressive-web-apps/) for details.
+
 # Bitwarden SSH key sync
 
 `comtrya/bw_push_ssh.sh` and `comtrya/bw_pull_ssh.sh` back up / restore

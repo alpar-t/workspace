@@ -164,6 +164,9 @@ actions:
     name: meetingbar
   - action: package.install
     provider: homebrew
+    name: linear
+  - action: package.install
+    provider: homebrew
     name: terminal-notifier
   - action: package.install
     provider: homebrew
