@@ -206,6 +206,6 @@ actions:
     name: claude-code
   - action: package.install
     provider: homebrew
-    name: copyclip
+    name: maccy
   # whatsapp: manual install (brew fails if /Applications/WhatsApp.app already exists)
   # opencloud: manual install (pkg installer requires interactive sudo)

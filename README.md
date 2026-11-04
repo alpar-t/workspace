@@ -22,6 +22,10 @@ This will:
 
 If you are prompted to install Git, please accept the prompt to install Xcode Command Line Tools.
 
+## Clipboard history (macOS)
+
+The Mac setup installs [Maccy](https://maccy.app/). Open it once and enable **Launch at login** in its settings. Press **⌘⇧C** from any app to search clipboard history, including copied images. Press **Return** to put a selected item back on the clipboard, or **⌥Return** to paste it.
+
 
 # To Install
 
