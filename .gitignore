@@ -3,3 +3,5 @@ test
 *.pyc
 .DS_Store
 comtrya-aarch64-apple-darwin
+__pycache__/
+artifacts/codex-usage/

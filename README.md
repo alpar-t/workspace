@@ -82,3 +82,21 @@ Before running either script:
 1. `bw config server <your-vault-url>` (one-time per machine)
 2. `bw login` and `bw unlock`, then `export BW_SESSION=...`
 
+
+## Personal tools
+
+The tools below are maintained here and do not depend on a work checkout.
+Comtrya links `comtrya/files/bin` into `~/bin`.
+
+- **Codex usage:** `codex-usage` estimates monthly credits from local saved logs.
+  See [`scripts/codex_usage.md`](scripts/codex_usage.md) for the CLI, menu-bar app,
+  build, installation, and pricing assumptions.
+- **Notion to EPUB:** `python3 scripts/notion_to_epub.py export.zip book.epub`
+  converts Markdown exports locally. See
+  [`scripts/notion_to_epub.md`](scripts/notion_to_epub.md) for images, rendered
+  Mermaid diagrams, and the compact reMarkable layout.
+
+Run local syntax, data, and unit-test checks through
+`python3 scripts/check-repository.py`. Focused targets include `documents`,
+`python`, `shell`, `tests`, `epub`, `codex-usage`, `codex-usage-app`, and
+`codex-usage-app-smoke`.
