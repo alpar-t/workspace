@@ -167,6 +167,9 @@ actions:
     name: linear
   - action: package.install
     provider: homebrew
+    name: notion
+  - action: package.install
+    provider: homebrew
     name: terminal-notifier
   - action: package.install
     provider: homebrew
