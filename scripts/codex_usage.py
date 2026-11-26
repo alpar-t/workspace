@@ -14,9 +14,11 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-# Credits per million (uncached input, cached input, output), checked 2026-11-09.
+# Credits per million (uncached input, cached input, output), checked 2026-11-26.
 # https://learn.chatgpt.com/docs/pricing
 RATES = {
+    "gpt-6.2-astra": (200, 10, 1000),
+    "gpt-6.2-sol": (50, 2.5, 250),
     "gpt-6-astra": (250, 25, 1250),
     "gpt-6.1-sol": (50, 2.5, 250),
     "gpt-6.1-terra": (25, 1.25, 125),
@@ -28,6 +30,9 @@ RATES = {
 }
 TOKEN_KEYS = ("input_tokens", "cached_input_tokens", "output_tokens")
 SPEEDS = {"standard": 1, "default": 1, "fast": 2, "ultrafast": 6}
+ULTRAFAST_PROMOTION_MODELS = {"gpt-6.2-astra", "gpt-6.2-sol"}
+# The promotion ends March 1, 2027 at midnight Pacific time (08:00 UTC).
+ULTRAFAST_PROMOTION_END = datetime(2027, 3, 1, 8, tzinfo=timezone.utc)
 
 
 def counts(usage: dict) -> tuple[int, int, int]:
@@ -179,12 +184,17 @@ def estimate(codex_home: Path, month: str, discount: float = 30,
             first_date = min(first_date or date, date)
             last_date = max(last_date or date, date)
             name = record["model"]
+            if name == "codex-auto-review" and meta.get("creator_account_id"):
+                continue  # OpenAI does not charge for auto-review on ChatGPT accounts.
             rates = RATES.get(name)
             if rates is None:
                 unknown[name] += 1
                 continue
             input_count, cached, output = record["tokens"]
-            factor = SPEEDS.get(record["speed"], SPEEDS[assumed_speed])
+            speed = record["speed"] if record["speed"] in SPEEDS else assumed_speed
+            factor = SPEEDS[speed]
+            if speed == "ultrafast" and name in ULTRAFAST_PROMOTION_MODELS and stamp < ULTRAFAST_PROMOTION_END:
+                factor = 3
             credits = ((input_count - cached) * rates[0] + cached * rates[1] +
                        output * rates[2]) * factor / 1_000_000
             row = models[name]
@@ -197,7 +207,7 @@ def estimate(codex_home: Path, month: str, discount: float = 30,
     list_usd = credits * list_credit_usd
     return {"month": month, "credits": credits, "list_usd": list_usd,
             "estimated_usd": list_usd * (1 - discount / 100), "discount_percent": discount,
-            "list_credit_usd": list_credit_usd, "rate_card_date": "2026-11-09",
+            "list_credit_usd": list_credit_usd, "rate_card_date": "2026-11-26",
             "models": dict(sorted(models.items())), "unknown_models": dict(unknown),
             "malformed_records": malformed, "partial": bool(unknown or malformed),
             "assumed_speed_responses": assumed, "assumed_speed": assumed_speed,

@@ -103,6 +103,26 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(report["credits"], 550)
         self.assertEqual(report["assumed_speed_responses"], 1)
 
+    def test_gpt_62_credit_rates(self):
+        cases = (("gpt-6.2-astra", 205), ("gpt-6.2-sol", 51.25))
+        for model, credits in cases:
+            with self.subTest(model=model):
+                self.log("a.jsonl", [metadata(), context(model),
+                    record(tokens=usage(1_000_000, 500_000, 100_000))])
+                self.assertEqual(self.report()["credits"], credits)
+
+    def test_gpt_62_ultrafast_promotion_ends_at_midnight_pacific(self):
+        self.log("a.jsonl", [metadata(), context("gpt-6.2-sol", service_tier="ultrafast"),
+            record("before", stamp="2027-03-01T07:59:59Z"),
+            record("after", stamp="2027-03-01T08:00:00Z")])
+        self.assertEqual(estimate(self.root, "2027-03")["credits"], 450)
+
+    def test_signed_in_auto_review_is_free(self):
+        self.log("a.jsonl", [metadata(), context("codex-auto-review"), record()])
+        report = self.report()
+        self.assertEqual(report["credits"], 0)
+        self.assertFalse(report["partial"])
+
     def test_assumed_speed_applies_only_when_missing(self):
         self.log("a.jsonl", [metadata(), context(), record(),
             context(turn="b", service_tier="standard"), record("b", turn="b")])

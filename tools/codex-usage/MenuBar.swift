@@ -54,7 +54,7 @@ final class UsageApp: NSObject, NSApplicationDelegate {
             let usd = data["estimated_usd"] as? Double ?? 0
             let partial = data["partial"] as? Bool ?? false
             let mark = partial ? "+" : ""
-            item.button?.title = " ~$\(number(usd))\(mark) · \(number(credits)) cr"
+            item.button?.title = " ~$\(number(usd))\(mark) · \(number(credits))\(mark) cr"
             add(menu, "\(data["month"] as? String ?? "This month") · local estimate")
             add(menu, "~$\(number(usd))\(mark) · \(number(credits, digits: 1)) credits\(mark)")
             let listUSD = data["list_usd"] as? Double ?? 0

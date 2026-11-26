@@ -30,8 +30,8 @@ are the only build dependencies; no SwiftBar, tmux, Python packages, or API keys
 `bash scripts/install-codex-usage.sh` installs the built app in `~/Applications`,
 links the CLI into `~/bin`, and launches it. It refuses to replace existing files.
 
-The title displays a GPT icon followed by `~$34 · 1,200 cr`, with dollars rounded
-to whole dollars. The menu shows the month, model breakdown,
+The title displays a GPT icon followed by `~$34 · 1,200 cr`.
+The app rounds the estimate to the nearest dollar. The menu shows the month, model breakdown,
 workspace scope, assumptions, last refresh, and pricing preferences. Refreshes
 every minute, survives Codex restarts, and has an optional **Start at login** item.
 An error changes the title to a visible warning instead of silently retaining
@@ -49,14 +49,14 @@ is the OpenAI icon from [Simple Icons v11](https://cdn.jsdelivr.net/npm/simple-i
   Change it and the discount in **Pricing assumptions…**, or with CLI flags
   `--list-credit-usd` and `--discount`.
 - Credits use the [published Codex credit token rates](https://learn.chatgpt.com/docs/pricing),
-  checked on **2026-11-09**. Rate tuples in `scripts/codex_usage.py` are uncached
+  checked on **2026-11-26**. Rate tuples in `scripts/codex_usage.py` are uncached
   input, cached input, output per million tokens. Cached input is subtracted
   from total input before applying the uncached rate. Reasoning tokens already
   included in output are not added again.
-- Model changes are attributed per response. Recorded Fast and Ultrafast modes
-  use the published **2×** and **6×** paid-credit multipliers. Missing speed uses
-  **Standard** by default. Historical logs here omit speed, so this is a real
-  source of uncertainty; the menu can change the missing-speed assumption.
+- The estimate uses the model recorded for each response. Fast costs twice the Standard rate.
+  Ultrafast costs six times the Standard rate for most models.
+  GPT-6.2 Astra and Sol cost three times the Standard rate in Ultrafast through February 28, 2027, Pacific time.
+  If the log omits speed, the estimate uses Standard by default. You can change that assumption in the menu.
 - Modern response IDs deduplicate saved/copied/forked history. Legacy cumulative
   counters are differenced, repeated snapshots are ignored, and events matching
   modern records aren't billed twice. A partial final line is retried next refresh.
@@ -69,7 +69,7 @@ is the OpenAI icon from [Simple Icons v11](https://cdn.jsdelivr.net/npm/simple-i
   `--account ACCOUNT_ID` pins a workspace; `--account all` includes all accounts.
 - Only saved local OpenAI sessions count. Other computers, cloud-only tasks,
   deleted logs, image/voice/tool charges, and unlogged activity are excluded.
-  Unknown models and malformed records produce a visible partial-estimate marker.
+  Auto-review safety requests on ChatGPT accounts are free. A plus sign marks estimates with unknown models or malformed records.
   This is usage monitoring, not an invoice or a remaining-credit balance.
 
 The official Codex footer has no documented custom-command hook; the menu bar
